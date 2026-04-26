@@ -1,5 +1,5 @@
 const express = require('express');
-const open = require('open');
+
 const auth = require('../utils/auth');
 
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3000';
@@ -39,7 +39,10 @@ async function login() {
     console.log('Waiting for authentication...');
     const authUrl = `${BACKEND_URL}/auth/github?source=cli&redirect_uri=http://localhost:${CLI_PORT}/callback`;
     console.log(`Opening browser to: ${authUrl}`);
-    await open(authUrl);
+    
+    // open is an ESM module, so we must dynamically import it
+    const { default: openBrowser } = await import('open');
+    await openBrowser(authUrl);
   });
 }
 
