@@ -1,7 +1,7 @@
 const axios = require('axios');
 const auth = require('./auth');
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3000';
+const BACKEND_URL = process.env.BACKEND_URL || 'https://demographic-intelligent-service.vercel.app';
 
 const api = axios.create({
   baseURL: BACKEND_URL,

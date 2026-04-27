@@ -2,7 +2,7 @@ const express = require('express');
 
 const auth = require('../utils/auth');
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3000';
+const BACKEND_URL = process.env.BACKEND_URL || 'https://demographic-intelligent-service.vercel.app';
 const CLI_PORT = 9876;
 
 async function login() {

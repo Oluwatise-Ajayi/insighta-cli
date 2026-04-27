@@ -3,6 +3,7 @@
 const { Command } = require('commander');
 const login = require('./commands/login');
 const searchProfiles = require('./commands/search');
+const whoami = require('./commands/whoami');
 
 const program = new Command();
 
@@ -15,6 +16,11 @@ program
   .command('login')
   .description('Authenticate with GitHub via the browser')
   .action(login);
+
+program
+  .command('whoami')
+  .description('Show the currently authenticated user')
+  .action(whoami);
 
 program
   .command('search <query>')
