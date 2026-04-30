@@ -8,7 +8,7 @@ async function exportProfiles(options) {
 
     const params = { format: 'csv' };
     if (options.gender)   params.gender    = options.gender;
-    if (options.country)  params.country   = options.country;
+    if (options.country)  params.country_id  = options.country;
     if (options.ageGroup) params.age_group = options.ageGroup;
     if (options.minAge)   params.min_age   = options.minAge;
     if (options.maxAge)   params.max_age   = options.maxAge;
